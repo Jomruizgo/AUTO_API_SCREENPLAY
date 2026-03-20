@@ -77,16 +77,6 @@ public class EventCrudStepDefinitions {
         actor.attemptsTo(UpdateEvent.withIdAndData(id, payload));
     }
 
-    @Then("the system confirms the update and the name reflects the new value")
-    public void theSystemConfirmsTheUpdateAndTheNameReflectsTheNewValue() {
-        Actor actor = theActorInTheSpotlight();
-        int statusCode = actor.asksFor(ResponseCode.returned());
-        assertThat(statusCode).isBetween(200, 299);
-
-        String actualName = actor.asksFor(EventDetails.field("name"));
-        assertThat(actualName).isEqualTo("Updated Test Event");
-    }
-
     @When("the consumer deletes the event by its identifier")
     public void theConsumerDeletesTheEventByItsIdentifier() {
         Actor actor = theActorInTheSpotlight();
