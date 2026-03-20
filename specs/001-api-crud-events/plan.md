@@ -103,21 +103,23 @@ genérica; es una clase concreta para un recurso concreto.
 - `EventDetails`: extrae campos específicos (`id`, `name`) del body
 
 **Propagación de estado**: El `id` retornado por POST se almacena
-con `theActorInTheSpotlight().remember("eventId", id)` (equivalente
-a `setSessionVariable`) y se recupera con
-`theActorInTheSpotlight().recall("eventId")` en los steps
-subsiguientes.
+con `actor.remember("eventId", id)` y se recupera con
+`actor.recall("eventId")` en los steps subsiguientes.
 
 **Runner**: `CrudTestRunner.java` usa `@Suite` de JUnit Platform +
 `@IncludeEngines("cucumber")` + `@SelectClasspathResource("features")`
-+ `@ConfigurationParameter` para glue path.
++ `@ConfigurationParameter` para glue path. El plugin de Serenity
+para Cucumber es `io.cucumber.core.plugin.SerenityReporterParallel`
+(no `SerenityReporterParallelPlugin`).
 
 **serenity.conf**: Solo `serenity.project.name` y
 `restapi.base.url = "http://localhost:8002"`. Sin webdriver.
 
 **build.gradle**: Plugin `net.serenity-bdd.serenity-gradle-plugin`
-4.2.34, dependencias fijadas por constitución, Java toolchain 21,
-task `test` finalizada por `aggregate` para generar reporte.
+4.2.34, dependencias fijadas por constitución (incluyendo
+`serenity-screenplay-rest` 4.2.34 para interacciones REST de
+Screenplay), Java toolchain 21, task `test` finalizada por
+`aggregate` para generar reporte.
 
 ## Complexity Tracking
 

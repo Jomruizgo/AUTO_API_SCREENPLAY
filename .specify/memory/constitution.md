@@ -1,6 +1,6 @@
 <!--
 === Sync Impact Report ===
-Version change: (new) → 1.0.0
+Version change: 1.0.0 → 1.1.0
 Added principles:
   - I. Screenplay Pattern
   - II. Bounded Scope
@@ -92,6 +92,7 @@ demostrada:
 | Gradle plugin `net.serenity-bdd.serenity-gradle-plugin` | 4.2.34 |
 | Serenity BDD | 4.2.34 |
 | Serenity REST Assured | 4.2.34 |
+| Serenity Screenplay REST | 4.2.34 |
 | Cucumber | 7.22.2 |
 | `cucumber-junit-platform-engine` | 7.22.2 |
 | JUnit Platform Suite | 1.12.2 |
@@ -117,6 +118,7 @@ demostrada:
 | Framework | Serenity BDD 4.2.34 |
 | Runner | Cucumber 7.22.2 + `cucumber-junit-platform-engine` |
 | Cliente REST | Serenity REST (`serenity-rest-assured` 4.2.34) |
+| Screenplay REST | `serenity-screenplay-rest` 4.2.34 (interacciones Post, Get, Put, Delete, CallAnApi) |
 | Patrón | Screenplay (Tasks + Questions + Actor) |
 | Aserciones | AssertJ 3.27.3 |
 | Test engine | JUnit Platform Suite 1.12.2, JUnit Jupiter 5.12.2 |
@@ -126,6 +128,29 @@ demostrada:
 - Proyecto ejecutable con `gradle clean test aggregate`.
 - Reporte Serenity generado en `target/site/serenity/`.
 - README.md con pasos de ejecución.
+
+## Implementation Notes
+
+Lecciones verificadas durante la implementación de `001-api-crud-events`
+que MUST tenerse en cuenta en futuras specs:
+
+1. **`serenity-screenplay-rest` es dependencia obligatoria**: El módulo
+   `serenity-rest-assured` provee el cliente REST bajo nivel, pero las
+   interacciones Screenplay (Post, Get, Put, Delete) y la habilidad
+   `CallAnApi` viven en `serenity-screenplay-rest`. Sin esta
+   dependencia, las Tasks no compilan.
+
+2. **Plugin Cucumber para Serenity**: La clase correcta del plugin es
+   `io.cucumber.core.plugin.SerenityReporterParallel` (no
+   `SerenityReporterParallelPlugin`). Verificado en
+   `serenity-cucumber-4.2.34.jar`.
+
+3. **Setup del Actor con OnStage**: Para que el actor retenga
+   habilidades (como `CallAnApi`) al usar `OnStage`, MUST registrarse
+   así: `OnStage.theActorCalled("Name").whoCan(CallAnApi.at(url))`.
+   Crear un actor con `Actor.named()` por separado y luego llamar
+   `OnStage.theActorCalled()` produce un actor distinto sin las
+   habilidades asignadas.
 
 ## Governance
 
@@ -142,4 +167,4 @@ demostrada:
 - Revisión de cumplimiento: todo código entregado MUST verificarse
   contra los principios antes de considerarse completo.
 
-**Version**: 1.0.0 | **Ratified**: 2026-03-20 | **Last Amended**: 2026-03-20
+**Version**: 1.1.0 | **Ratified**: 2026-03-20 | **Last Amended**: 2026-03-20
